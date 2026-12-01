@@ -1,0 +1,274 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#002F49"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Career Compass">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style></head><body><title>Career Compass Toolkit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, workshop companion for UN Volunteers
+   IDEA a pocket career workbook: four short self-assessments, each ending in a drawn result page
+   PICTURE the live result of each tool drawn large (bars, RIASEC hexagon, values wheel, EEEE grid)
+   COLOUR white ground, UNV navy ink, UNV blue working colour, yellow accent for what matters
+   TYPE Montserrat 700 display + Lato text (the deck's own faces)
+   LAYOUT navy band with title and tool tabs; below, questions left and sticky result right on laptop; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a24);--ink:light-dark(#0b2236,#e8eef4);--soft:light-dark(#5b6b7a,#9fb0bf);--line:light-dark(#dfe5ea,#26394a);--panel:light-dark(#f4f7fa,#152636);--navy:light-dark(#002f49,#0a2a40);--blue:light-dark(#0468b1,#4aa8f0);--yel:#ffb900;--yelsoft:light-dark(#fff4d6,#3a3014)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,Calibri,Arial,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:#002f49;color:#fff;padding-block:28px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.top .in{max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(30px,4.4vw,46px)}
+.top p{max-width:62ch;color:#cfe0ee;margin:10px 0 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font:700 15px Lato,sans-serif;border:0;background:#0b4366;color:#e6f0f8;padding:12px 16px;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--yel);color:#002f49;font-size:12px;margin-right:6px}
+.tab .ok{color:var(--yel);margin-left:6px}
+main{max-width:1240px;margin:0 auto;padding-block:28px 56px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.res{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.intro{color:var(--soft);margin:8px 0 18px;max-width:64ch}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:19px;margin-bottom:8px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.q .t{font-size:16px}
+.sc{display:flex;gap:4px}
+.sc button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Lato,sans-serif;cursor:pointer}
+.sc button:hover{border-color:var(--blue)}
+.sc.seg button{width:auto;padding:0 10px;font-size:14px}
+.sc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.legend{font-size:14px;color:var(--soft);background:var(--yelsoft);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.grp{font:700 13px Lato,sans-serif;color:var(--blue);margin:18px 0 0}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;background:var(--yel);width:0}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0}
+.bar{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.bar i.top{background:var(--yel)}
+.v{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.src{font-size:13px;color:var(--soft);border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+.src a{color:var(--blue)}
+.big{font:800 clamp(34px,5vw,52px) Montserrat,sans-serif;color:var(--ink);letter-spacing:.04em}
+.fig{position:relative;height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.card{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;font:15px/1.4 Lato,sans-serif;position:relative;min-height:84px}
+.card b{display:block;font-size:16px;margin-bottom:2px}
+.card span{color:var(--soft);font-size:14px}
+.card[aria-pressed=true]{border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--bg))}
+.card .rk{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--yel);color:#002f49;font-weight:700;display:grid;place-items:center;font-size:13px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+td input[type=number]{width:3.6em}
+input,textarea{font:16px Lato,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);width:100%}
+.btn{font:700 15px Lato,sans-serif;border:0;border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer;background:var(--blue);color:#fff}
+.btn.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.sum .res{position:static}
+.sum .row{grid-template-columns:6.2em minmax(0,1fr) 2.4em}
+.pill{display:inline-block;background:var(--yelsoft);border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0;font-size:14px;font-weight:700}
+.msg{font-size:14px;color:var(--blue);min-height:1.4em;margin-top:8px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr)}.sc button{width:46px}.row{grid-template-columns:6.4em minmax(0,1fr) 2.6em}.tab{padding:10px 10px;font-size:14px}}
+</style>
+
+<header class="top band"><div class="in">
+<h1>Career Compass Toolkit</h1>
+<p>Five short self-assessments for the UNV Career Management Workshop. Answer honestly; there are no right answers. Your results stay on this device. At the end, download your results as a PDF for your Career Management Plan.</p>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+</div></header>
+<main class="band" id="main"></main>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+{
+const TOOLS=[{id:'values',name:'Core values'},{id:'adapt',name:'Career adaptability'},{id:'interests',name:'Work interests'},{id:'eeee',name:'EEEE strengths'},{id:'ikigai',name:'Ikigai map'},{id:'summary',name:'My summary'}];
+const CAAS={Concern:["Thinking about what my future will be like","Realizing that today's choices shape my future","Preparing for the future","Becoming aware of the educational and career choices that I must make","Planning how to achieve my goals","Concerned about my career"],Control:["Keeping upbeat","Making decisions by myself","Taking responsibility for my actions","Sticking up for my beliefs","Counting on myself","Doing what's right for me"],Curiosity:["Exploring my surroundings","Looking for opportunities to grow as a person","Investigating options before making a choice","Observing different ways of doing things","Probing deeply into questions I have","Becoming curious about new opportunities"],Confidence:["Performing tasks efficiently","Taking care to do things well","Learning new skills","Working up to my ability","Overcoming obstacles","Solving problems"]};
+const CAAS_Q={Concern:"Do I have a future?",Control:"Who owns my future?",Curiosity:"What do I want to do with my future?",Confidence:"Can I do it?"};
+const CAAS_TIP={Concern:"Build a 3-year horizon: write one career goal and review it monthly with your Learning Buddy.",Control:"Practise owning decisions: list one career decision you have been postponing and set a date to make it.",Curiosity:"Explore on purpose: hold two informational conversations with people in roles you are curious about this month.",Confidence:"Collect evidence of capability: write three CARL stories of problems you solved and the result."};
+const RIA={R:{n:"Realistic",d:"Hands-on, practical work with tools, equipment, nature or physical tasks.",e:"logistics, WASH engineering, field operations, ICT infrastructure"},I:{n:"Investigative",d:"Analysing, researching and solving complex problems.",e:"M&E, research, data analysis, public health"},A:{n:"Artistic",d:"Creating, designing and expressing ideas in new ways.",e:"communications, content design, advocacy campaigns"},S:{n:"Social",d:"Helping, teaching, advising and caring for people.",e:"protection, education, community engagement, HR, training"},E:{n:"Enterprising",d:"Leading, persuading, managing and starting initiatives.",e:"programme management, partnerships, resource mobilisation"},C:{n:"Conventional",d:"Organising information, data and processes accurately.",e:"finance, procurement, admin, records and compliance"}};
+const RIA_ITEMS={R:["Test the quality of parts before shipment","Lay brick or tile","Work on an offshore oil-drilling rig","Assemble electronic parts","Operate a grinding machine in a factory","Fix a broken faucet","Assemble products in a factory","Install flooring in houses"],I:["Study the structure of the human body","Study animal behavior","Do research on plants or animals","Develop a new medical treatment or procedure","Conduct biological research","Study whales and other types of marine life","Work in a biology lab","Make a map of the bottom of an ocean"],A:["Conduct a musical choir","Direct a play","Design artwork for magazines","Write a song","Write books or plays","Play a musical instrument","Perform stunts for a movie or television show","Design sets for plays"],S:["Give career guidance to people","Do volunteer work at a non-profit organization","Help people who have problems with drugs or alcohol","Teach an individual an exercise routine","Help people with family-related problems","Supervise the activities of children at a camp","Teach children how to read","Help elderly people with their daily activities"],E:["Sell restaurant franchises to individuals","Sell merchandise at a department store","Manage the operations of a hotel","Operate a beauty salon or barber shop","Manage a department within a large company","Manage a clothing store","Sell houses","Run a toy store"],C:["Generate the monthly payroll checks for an office","Inventory supplies using a hand-held computer","Use a computer program to generate customer bills","Maintain employee records","Compute and record statistical and other numerical data","Operate a calculator","Handle customers' bank transactions","Keep shipping and receiving records"]};
+// interleave interest items so types are mixed
+const RIA_ORDER=[];for(let i=0;i<8;i++)for(const k of 'RIASEC')RIA_ORDER.push([k,i]);
+const SCH=[["Self-direction","Openness to change"],["Stimulation","Openness to change"],["Hedonism","Openness to change"],["Achievement","Self-enhancement"],["Power","Self-enhancement"],["Security","Conservation"],["Conformity","Conservation"],["Tradition","Conservation"],["Benevolence","Self-transcendence"],["Universalism","Self-transcendence"]];
+const VALS=[["Independence","Choosing my own way of working","Self-direction"],["Creativity","Coming up with new ideas and approaches","Self-direction"],["Learning","Growing my knowledge and understanding","Self-direction"],["Adventure","New places, challenges and excitement","Stimulation"],["Variety","Different tasks and experiences","Stimulation"],["Enjoyment","Pleasure and fun in what I do","Hedonism"],["Achievement","Reaching ambitious goals and being competent","Achievement"],["Recognition","Having my contribution seen and valued","Achievement"],["Influence","Leading and shaping decisions","Power"],["Financial reward","Earning well and building wealth","Power"],["Stability","A secure, predictable job and income","Security"],["Health and safety","Safe conditions for me and my family","Security"],["Reliability","Keeping commitments and following through","Conformity"],["Respect for rules","Following agreed norms and procedures","Conformity"],["Faith and heritage","Honouring my beliefs, culture and traditions","Tradition"],["Humility","Modesty; not seeking attention","Tradition"],["Loyalty","Being dependable for the people close to me","Benevolence"],["Helping others","Improving the lives of the people around me","Benevolence"],["Family","Time and care for my family","Benevolence"],["Social justice","Fair treatment and rights for all","Universalism"],["Inclusion","Valuing diversity and giving everyone a voice","Universalism"],["Environment","Protecting nature and the planet","Universalism"],["Peace","A world without conflict","Universalism"],["Integrity","Honesty and acting on principle","Benevolence"]];
+const EE=["Energy","Ease","Excellence","Enjoyment"];
+let S={adapt:{},interests:{},values:[],ikigai:{},ikdir:'',iklist:{},eeee:[{a:"Coordinating team meetings",r:[5,4,4,5],s:"facilitation, planning, time management",d:1},{a:"",r:[0,0,0,0],s:"",d:0},{a:"",r:[0,0,0,0],s:"",d:0}],tab:'values'};
+try{const x=JSON.parse(localStorage.getItem('ccompass2')||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('ccompass2',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+
+function caasScores(){const o={};for(const k in CAAS){const v=CAAS[k].map((_,i)=>S.adapt[k+i]).filter(Boolean);o[k]={m:avg(v),n:v.length}}return o}
+function riaScores(){const o={};for(const k in RIA_ITEMS){const v=RIA_ITEMS[k].map((_,i)=>S.interests[k+i]).filter(Boolean);o[k]={sum:v.reduce((a,b)=>a+b,0),n:v.length}}return o}
+function riaCode(){const s=riaScores();return Object.keys(s).filter(k=>s[k].n).sort((a,b)=>s[b].sum-s[a].sum).slice(0,3).join('')}
+const done={adapt:()=>Object.keys(S.adapt).length===24,interests:()=>Object.keys(S.interests).length===48,values:()=>S.values.length===5,eeee:()=>S.eeee.some(e=>e.a&&e.r.every(Boolean)&&e.d),ikigai:()=>Object.keys(S.ikigai).length===16,summary:()=>false};
+
+function tabs(){$('tabs').innerHTML=TOOLS.map((t,i)=>`<button class="tab" role="tab" aria-selected="${S.tab===t.id}" data-t="${t.id}"><span class="n">${i+1}</span>${t.name}${done[t.id]()?'<span class="ok">✓</span>':''}</button>`).join('')}
+function scale(key,val,max=5){let h='';for(let i=1;i<=max;i++)h+=`<button aria-pressed="${val===i}" data-k="${key}" data-v="${i}" aria-label="${i}">${i}</button>`;return `<div class="sc">${h}</div>`}
+
+function vAdapt(){let h=`<div class="grid"><section><h2>How ready am I to adapt?</h2><p class="intro">Different people use different strengths to build their careers. No one is good at everything; each of us emphasises some strengths more than others. Rate how strongly you have developed each ability.</p><div class="legend">1 Not strong · 2 Somewhat strong · 3 Strong · 4 Very strong · 5 Strongest</div><div class="prog"><i style="width:${Object.keys(S.adapt).length/24*100}%"></i></div>`;
+let n=0;for(const k in CAAS){h+=`<p class="grp">${k}</p>`;CAAS[k].forEach((t,i)=>{n++;h+=`<div class="q"><span class="t">${n}. ${esc(t)}</span>${scale('adapt:'+k+i,S.adapt[k+i])}</div>`})}
+h+=`</section><aside class="res" id="r"></aside></div>`;return h}
+function rAdapt(){const s=caasScores();const all=Object.values(s).every(x=>x.n===6);const best=Object.keys(s).sort((a,b)=>s[b].m-s[a].m);const low=best[best.length-1];
+let h=`<h3>Your adaptability profile</h3>`;for(const k in s){h+=`<div class="row"><span><b>${k}</b></span><div class="bar"><i class="${all&&k===best[0]?'top':''}" style="width:${s[k].m/5*100}%"></i></div><span class="v">${s[k].n?s[k].m.toFixed(1):'–'}</span></div>`}
+h+=all?`<p><b>Strongest resource:</b> ${best[0]} (${CAAS_Q[best[0]]})<br><b>To grow:</b> ${low}. ${CAAS_TIP[low]}</p><p class="note">Overall adaptability: <b>${avg(Object.values(s).map(x=>x.m)).toFixed(2)}</b> of 5. Scores are averages of six items. Use them for reflection, not as a test grade: they show where to invest, not how good you are.</p>`:`<p class="note">Answer all 24 items to see your strongest resource and a growth tip. ${24-Object.keys(S.adapt).length} to go.</p>`;
+h+=`<div class="src">Instrument: Career Adapt-Abilities Scale (CAAS-International 2.0), © Mark L. Savickas &amp; Erik J. Porfeli. Savickas, M. L., &amp; Porfeli, E. J. (2012). Career Adapt-Abilities Scale: Construction, reliability, and measurement equivalence across 13 countries. <i>Journal of Vocational Behavior, 80</i>(3), 661–673. Used here for non-commercial education with attribution.</div>`;$('r').innerHTML=h}
+
+function vInterests(){let h=`<div class="grid"><section><h2>What work do I enjoy?</h2><p class="intro">For each activity, rate how much you would enjoy doing it. Don't think about training, pay or whether you could do it today; just whether you would like it.</p><div class="legend">1 Strongly dislike · 2 Dislike · 3 Unsure · 4 Like · 5 Strongly like</div><div class="prog"><i style="width:${Object.keys(S.interests).length/48*100}%"></i></div>`;
+RIA_ORDER.forEach(([k,i],n)=>{h+=`<div class="q"><span class="t">${n+1}. ${esc(RIA_ITEMS[k][i])}</span>${scale('interests:'+k+i,S.interests[k+i])}</div>`});
+h+=`</section><aside class="res" id="r"></aside></div>`;return h}
+function rInterests(){const s=riaScores();const code=riaCode();const all=Object.keys(S.interests).length===48;
+let h=`<h3>Your interest hexagon</h3><div class="fig" id="hex"></div><p style="margin:6px 0">Holland code: <span class="big">${all?code:'···'}</span></p>`;
+if(all){h+=code.split('').map(k=>`<p style="margin:6px 0"><b>${RIA[k].n}.</b> ${RIA[k].d} <span class="note">Development-sector examples: ${RIA[k].e}.</span></p>`).join('')}else h+=`<p class="note">${48-Object.keys(S.interests).length} activities to go.</p>`;
+h+=`<p class="note">Interests describe what energises you, the "what you love" circle of Ikigai. They are not a measure of ability. The items describe everyday jobs; think about the type of activity, not the specific job.</p><div class="src">Items: O*NET Interest Profiler activity statements (U.S. Department of Labor, Employment and Training Administration), as used in the Open-Source Psychometrics Project RIASEC inventory. Theory: Holland, J. L. (1997). <i>Making Vocational Choices</i> (3rd ed.). PAR. More: <a href="https://www.mynextmove.org/explore/ip">mynextmove.org/explore/ip</a></div>`;
+$('r').innerHTML=h;const box=$('hex');const draw=()=>{const W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2,R=Math.min(W,H)/2-34;const ks=['R','I','A','S','E','C'];const pt=(i,r)=>[cx+r*Math.sin(i*Math.PI/3),cy-r*Math.cos(i*Math.PI/3)];
+let g='';[.25,.5,.75,1].forEach(f=>{g+=`<polygon points="${ks.map((_,i)=>pt(i,R*f).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`});
+const poly=ks.map((k,i)=>pt(i,R*Math.max(.04,(s[k].sum-(s[k].n?s[k].n:0))/32||0))).map(p=>p.join(',')).join(' ');
+g+=`<polygon points="${poly}" fill="color-mix(in srgb,var(--blue) 28%,transparent)" stroke="var(--blue)" stroke-width="2.5"/>`;
+ks.forEach((k,i)=>{const [x,y]=pt(i,R+18);const hi=all&&code.includes(k);g+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${hi?'var(--blue)':'var(--soft)'}">${RIA[k].n.slice(0,W<420?1:20)} ${s[k].sum||''}</text>`});
+box.innerHTML=`<svg role="img" aria-label="RIASEC interest hexagon">${g}</svg>`};const ro=new ResizeObserver(draw);ro.observe(box)}
+
+function vValues(){let h=`<div class="grid"><section><h2>What matters most to me?</h2><p class="intro">Think of your three achievements and three setbacks from the reflection. Now pick the <b>five</b> values that guide you most, in order: tap your most important value first. Tap again to remove.</p><div class="cards">`;
+VALS.forEach((v,i)=>{const r=S.values.indexOf(i);h+=`<button class="card" data-val="${i}" aria-pressed="${r>-1}"><b>${esc(v[0])}</b><span>${esc(v[1])}</span>${r>-1?`<span class="rk">${r+1}</span>`:''}</button>`});
+h+=`</div></section><aside class="res" id="r"></aside></div>`;return h}
+function rValues(){const sel=S.values.map(i=>VALS[i]);const types=SCH.map(x=>x[0]);const cnt={};sel.forEach((v,r)=>{cnt[v[2]]=(cnt[v[2]]||0)+(5-r)});
+const dims={};sel.forEach((v,r)=>{const d=SCH.find(x=>x[0]===v[2])[1];dims[d]=(dims[d]||0)+(5-r)});const topDim=Object.keys(dims).sort((a,b)=>dims[b]-dims[a])[0];
+let h=`<h3>Your values wheel</h3><div class="fig" id="wheel"></div>`;
+h+=sel.length?`<p>${sel.map((v,i)=>`<span class="pill">${i+1}. ${esc(v[0])}</span>`).join('')}</p>`:'<p class="note">Choose five value cards.</p>';
+if(sel.length===5)h+=`<p>Your choices lean toward <b>${topDim}</b>. ${({"Openness to change":"You are drawn to freedom, novelty and growth; watch for roles that feel too routine.","Self-enhancement":"You are motivated by achievement and influence; look for roles with clear goals and visible impact.","Conservation":"You value stability, reliability and respect for tradition; look for well-structured roles and organisations.","Self-transcendence":"You are driven by the welfare of others and the planet; mission alignment will matter more to you than title."})[topDim]}</p><p class="note">Write a one-sentence personal description of each value in your Career Management Plan: the same word can mean different things to different people.</p>`;
+h+=`<div class="src">Framework: Schwartz's theory of basic human values. Schwartz, S. H. (2012). An Overview of the Schwartz Theory of Basic Values. <i>Online Readings in Psychology and Culture, 2</i>(1). <a href="https://doi.org/10.9707/2307-0919.1116">doi.org/10.9707/2307-0919.1116</a>. Value cards written for this workshop; not the PVQ instrument.</div>`;
+$('r').innerHTML=h;const box=$('wheel');const draw=()=>{const W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2,R=Math.min(W/2-92,H/2-26),r0=R*.4;const N=10;let g='';const mx=Math.max(1,...Object.values(cnt));
+types.forEach((t,i)=>{const a0=(i/N)*2*Math.PI-Math.PI/2,a1=((i+1)/N)*2*Math.PI-Math.PI/2;const p=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(a0,R),[x1,y1]=p(a1,R),[x2,y2]=p(a1,r0),[x3,y3]=p(a0,r0);const v=cnt[t]||0;
+g+=`<path d="M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z" fill="${v?`color-mix(in srgb,var(--yel) ${30+70*v/mx}%,var(--panel))`:'var(--bg)'}" stroke="var(--line)"/>`;
+const am=(a0+a1)/2,[tx,ty]=p(am,R+10),c=Math.cos(am);g+=`<text x="${tx}" y="${ty+(Math.sin(am)>.5?12:Math.sin(am)<-.5?-2:4)}" text-anchor="${c>.2?'start':c<-.2?'end':'middle'}" font-size="12" font-weight="700" fill="${v?'var(--ink)':'var(--soft)'}">${t}</text>`});
+g+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="13" fill="var(--soft)">${sel.length}/5 chosen</text>`;box.innerHTML=`<svg role="img" aria-label="Schwartz values wheel">${g}</svg>`};const ro=new ResizeObserver(draw);ro.observe(box)}
+
+function eeClass(e){const cap=e.r[1]+e.r[2],mot=e.r[0]+e.r[3];const q=cap>=8&&mot>=8?'sig':cap>=8?'learned':mot>=8?'growth':'weak';return {cap,mot,q}}
+const EEQ={sig:{n:'Realised strength',c:'var(--blue)'},learned:{n:'Learned behaviour',c:'#8a8f98'},growth:{n:'Unrealised strength',c:'#e8a200'},weak:{n:'Weakness',c:'#c2410c'}};
+function eeAdvice(e){const {q}=eeClass(e),d=e.d;const R=d===1,U=d===2;
+if(q==='sig')return R?'Lead with it. Put it in your CV summary and prepare a CARL story that proves it.':U?'Use it as a differentiator in applications; show impact with numbers.':'Hidden asset: look for roles that need it, or reframe it for your target job.';
+if(q==='growth')return R?'Top development priority: you love it and the job needs it. Turn it into a SMART learning objective.':'Grow it on the side through a stretch task, volunteering or a mentor.';
+if(q==='learned')return R?'You can do it, but it drains you. Use it, pair it with a strength and watch for burnout.':'Do it when needed but do not build your career around it.';
+return R?'Critical gap for this job: close it with training and practice, or reconsider the target role.':'Low priority: minimise or delegate.'}
+function vEeee(){let h=`<div class="grid"><section><h2>Where are my strengths?</h2><p class="intro">List work activities you carry out regularly. Rate each from 1 to 5 on the four Es, name the transferable skills it uses, and say how much your <b>target job</b> needs it. The result shows where you stand and what to develop.</p><div class="legend"><b>Energy</b> it motivates me · <b>Ease</b> it comes naturally, in flow · <b>Excellence</b> I get strong impact and results · <b>Enjoyment</b> it brings satisfaction and fulfilment</div>`;
+S.eeee.forEach((e,i)=>{h+=`<div style="border-bottom:1px solid var(--line);padding:12px 0"><label for="ea${i}"><b>Activity ${i+1}</b></label><input id="ea${i}" data-ea="${i}" value="${esc(e.a)}" placeholder="e.g. Running community workshops">`;
+EE.forEach((x,j)=>{h+=`<div class="q"><span class="t">${x}</span>${scale('eeee:'+i+':'+j,e.r[j])}</div>`});
+h+=`<div class="q"><span class="t">My target job needs this</span><div class="sc seg">${['Required','Useful','Not needed'].map((l,k)=>`<button aria-pressed="${e.d===k+1}" data-k="eeed:${i}" data-v="${k+1}">${l}</button>`).join('')}</div></div>`;
+h+=`<label for="es${i}" class="note">Transferable skills used</label><input id="es${i}" data-es="${i}" value="${esc(e.s)}" placeholder="e.g. facilitation, public speaking"></div>`});
+h+=`<div class="acts"><button class="btn alt" id="addE">Add another activity</button></div></section><aside class="res" id="r"></aside></div>`;return h}
+function rEeee(){const rows=S.eeee.filter(e=>e.a&&e.r.every(Boolean));
+let h=`<h3>Where you stand</h3><div class="fig" id="eeq"></div>`;
+if(rows.length){const pr=rows.filter(e=>e.d===1&&['growth','weak'].includes(eeClass(e).q));const lead=rows.filter(e=>eeClass(e).q==='sig'&&e.d===1);
+h+=`<p style="margin:8px 0"><b>Lead with:</b> ${lead.length?lead.map(e=>esc(e.a)).join(', '):'no realised strength is marked as required yet'}<br><b>Develop next:</b> ${pr.length?pr.map(e=>esc(e.a)).join(', '):'no required gap found; check your target job ad again'}</p>`;
+h+=rows.map(e=>{const c=eeClass(e);return `<div style="border-top:1px solid var(--line);padding:8px 0"><b>${esc(e.a)}</b> <span class="pill" style="background:color-mix(in srgb,${EEQ[c.q].c} 18%,transparent)">${EEQ[c.q].n}</span><br><span class="note" style="margin:0">Capability ${c.cap}/10 · Motivation ${c.mot}/10.</span> ${e.d?eeAdvice(e):'<span class="note">Mark how much your target job needs it.</span>'}</div>`}).join('')}
+else h+='<p class="note">Rate at least one activity on all four Es.</p>';
+h+=`<p class="note">Capability = Ease + Excellence. Motivation = Energy + Enjoyment. 8 or more out of 10 counts as high.</p><div class="src">Framework: EEEE tool from the UNV Career Management Plan worksheet. Quadrants follow the Realise2 strengths model: Linley, A., Willars, J., &amp; Biswas-Diener, R. (2010). <i>The Strengths Book</i>. CAPP Press; and Linley &amp; Harrington (2006), Strengths coaching, <i>International Coaching Psychology Review, 1</i>(1), 37–46.</div>`;
+$('r').innerHTML=h;const box=$('eeq');const draw=()=>{const W=box.clientWidth,H=box.clientHeight,m={l:34,r:12,t:12,b:30},pw=W-m.l-m.r,ph=H-m.t-m.b;const f=v=>v<8?(v-2)/6*.5:.5+(v-8)/2*.5;const X=v=>m.l+f(v)*pw,Y=v=>m.t+ph-f(v)*ph;const fx=v=>m.l+(.08+.84*f(v))*pw+(v>=8?12:-12),fy=v=>m.t+ph-(.06+.8*f(v))*ph+(v>=8?-12:12);let g='';
+const quad=[[8,10,10,8,'sig'],[2,8,10,8,'growth'],[8,10,8,2,'learned'],[2,8,8,2,'weak']];
+quad.forEach(([x0,x1,y1,y0,k])=>{g+=`<rect x="${X(x0)}" y="${Y(y1)}" width="${X(x1)-X(x0)}" height="${Y(y0)-Y(y1)}" fill="color-mix(in srgb,${EEQ[k].c} 10%,transparent)"/><text x="${(X(x0)+X(x1))/2}" y="${Y(y0)-8}" text-anchor="middle" font-size="12" font-weight="700" fill="${EEQ[k].c}">${EEQ[k].n}</text>`});
+g+=`<text x="${m.l+pw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--soft)">Capability (Ease + Excellence) →</text><text transform="translate(12,${m.t+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--soft)">Motivation (Energy + Enjoyment) →</text>`;
+const placed=[];rows.forEach((e,i)=>{const c=eeClass(e);const jx=(i%3-1)*6,jy=(i%2)*6;const x=fx(c.cap)+jx,y=fy(c.mot)+jy;const an=x>W*.72?'end':x<W*.28?'start':'middle';g+=`<circle cx="${x}" cy="${y}" r="${e.d===1?9:6}" fill="${EEQ[c.q].c}" stroke="var(--panel)" stroke-width="2"/><text x="${an==='end'?x+8:an==='start'?x-8:x}" y="${(()=>{let ly=y-13;if(placed.some(q=>Math.abs(q[0]-x)<110&&Math.abs(q[1]-ly)<16))ly=y+24;placed.push([x,ly]);return ly})()}" text-anchor="${an}" font-size="12" font-weight="700" fill="var(--ink)">${esc(e.a.slice(0,18))}</text>`});
+box.innerHTML=`<svg role="img" aria-label="EEEE strengths quadrant">${g}</svg>`};const ro=new ResizeObserver(draw);ro.observe(box)}
+
+const IK={love:{n:'What you love',c:'#e0457b',items:['This kind of work energises me','I lose track of time when I do it','I would choose it even if no one asked me to','It matches my interests (my Holland code)'],dev:'Explore what energises you: revisit your Holland code, notice your high-Energy EEEE activities, and hold two informational conversations with people who love their work.'},
+good:{n:'What you are good at',c:'#f2a900',items:['I get strong, visible results in this work','Colleagues come to me for help with it','I have concrete evidence of it (outputs, feedback, numbers)','I have most of the technical skills it requires'],dev:'Build evidence: close your top skill gap with a SMART objective, ask for feedback, and write three CARL stories that prove your ability.'},
+need:{n:'What the world needs',c:'#2e9e5b',items:['It addresses a real need in my community or the world (e.g. an SDG)','Demand for it is growing in the trends reports','I can explain clearly who benefits from it','It fits my core values'],dev:'Connect to need: map your work to an SDG, check the WEF, OECD and UNDP trends for growth areas, and test whether it fits your top values.'},
+paid:{n:'What you can be paid for',c:'#0468b1',items:['I can find current job postings for this work','I meet most essential requirements in those postings','Organisations in my location or remotely pay for it','The typical pay or contract level meets my needs'],dev:'Test the market: decode three real vacancies, rank your gaps, tailor your CV with their keywords and grow your network in that field.'}};
+const IKZ={'love,good,need':['Delight and fullness, but no wealth','You have purpose and skill but the market does not pay for it yet. Look for funded roles, adjacent jobs or grants that use the same strengths.'],'love,good,paid':['Satisfaction, but a feeling of uselessness','You enjoy and are rewarded for your work but it may not feel meaningful. Look for the social impact angle or a mission-driven employer.'],'love,need,paid':['Excitement and complacency, but uncertainty','You are motivated and the market wants it, but your skills lag. Your learning plan is your priority.'],'good,need,paid':['Comfortable, but a feeling of emptiness','You are competent and valued, but the spark is missing. Explore what you love and craft your role toward it.']};
+function ikScores(){const o={};for(const k in IK){const v=IK[k].items.map((_,i)=>S.ikigai[k+i]).filter(Boolean);o[k]={p:v.length?Math.round((avg(v)-1)/4*100):0,n:v.length}}return o}
+function vIkigai(){let h=`<div class="grid"><section><h2>Where do I stand on my Ikigai?</h2><p class="intro">Name the career direction you are exploring, then rate how true each statement is for it today. Use your results from the other tabs as evidence. Your map shows which circles are strong and which one to develop.</p><label for="ikdir"><b>My target career direction</b></label><input id="ikdir" value="${esc(S.ikdir)}" placeholder="e.g. Gender programme officer in an international organisation"><div class="legend" style="margin-top:12px">1 Not true · 2 Slightly true · 3 Somewhat true · 4 Mostly true · 5 Completely true</div><div class="prog"><i style="width:${Object.keys(S.ikigai).length/16*100}%"></i></div>`;
+for(const k in IK){h+=`<p class="grp" style="color:${IK[k].c}">${IK[k].n}</p>`;IK[k].items.forEach((t,i)=>{h+=`<div class="q"><span class="t">${esc(t)}</span>${scale('ikigai:'+k+i,S.ikigai[k+i])}</div>`});h+=`<label class="note" for="ikl${k}">Examples or evidence</label><input id="ikl${k}" data-ikl="${k}" value="${esc(S.iklist[k]||'')}" placeholder="List 2–3 examples">`}
+h+=`</section><aside class="res" id="r"></aside></div>`;return h}
+function rIkigai(){const s=ikScores();const all=Object.values(s).every(x=>x.n===4);const strong=Object.keys(s).filter(k=>s[k].p>=70);const order=Object.keys(s).sort((a,b)=>s[a].p-s[b].p);const low=order[0];
+let h=`<h3>Your Ikigai map</h3><div class="fig" id="ikv" style="height:320px"></div>`;
+if(all){h+=`<p style="margin:8px 0"><b>Where you stand:</b> ${strong.length===4?'all four circles are strong for this direction. This looks like your sweet spot; protect it and plan the next step.':strong.length===3?`<b>${IKZ[strong.join(',')][0]}.</b> ${IKZ[strong.join(',')][1]}`:strong.length?`strong on ${strong.map(k=>IK[k].n.toLowerCase()).join(' and ')}; the other circles need work before this direction becomes your Ikigai.`:'no circle is strong yet. That is a signal to explore before committing; start with what you love.'}</p><p style="margin:8px 0"><b>What to develop first: ${IK[low].n}</b> (${s[low].p}%). ${IK[low].dev}</p>`}
+else h+=`<p class="note">Rate all 16 statements to see where you stand. ${16-Object.keys(S.ikigai).length} to go.</p>`;
+h+=`<p class="note">Circles count as strong at 70% or above. This is a reflection tool, not a validated test.</p><div class="src">Framework: career Ikigai model (four-circle adaptation popularised by M. Winn, 2014). On ikigai as purpose and eudaimonic well-being: Kumano, M. (2018). <i>Applied Research in Quality of Life, 13</i>(2), 419–433. On purpose and goals: Schippers, M. C., &amp; Ziegler, N. (2019). Life crafting as a way to find purpose and meaning in life. <i>Frontiers in Psychology, 10</i>, 2778. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6923189/">NCBI PMC6923189</a></div>`;
+$('r').innerHTML=h;const box=$('ikv');const draw=()=>{const W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2,r=Math.min(W*.24,H*.3),d=r*.62;let g='';
+const pos={love:[0,-d],good:[-d,0],need:[d,0],paid:[0,d]};
+for(const k in pos){const [dx,dy]=pos[k];g+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="${r}" fill="${IK[k].c}" fill-opacity="${.08+.42*s[k].p/100}" stroke="${IK[k].c}" stroke-width="2"/>`}
+const lab={love:[0,-d-r*.55],good:[-d-r*.5,0],need:[d+r*.5,0],paid:[0,d+r*.55]};const SN={love:'Love',good:'Good at',need:'World needs',paid:'Paid for'};
+for(const k in lab){const [dx,dy]=lab[k];g+=`<text x="${cx+dx}" y="${cy+dy-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${SN[k]}</text><text x="${cx+dx}" y="${cy+dy+12}" text-anchor="middle" font-size="14" font-weight="800" fill="${IK[k].c}">${s[k].n?s[k].p+'%':'–'}</text>`}
+const zz=[['Passion',-d*.62,-d*.62],['Mission',d*.62,-d*.62],['Profession',-d*.62,d*.62],['Vocation',d*.62,d*.62]];zz.forEach(([t,x,y])=>{g+=`<text x="${cx+x}" y="${cy+y+4}" text-anchor="middle" font-size="11" fill="var(--soft)">${t}</text>`});
+g+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">Ikigai</text>`;box.innerHTML=`<svg role="img" aria-label="Ikigai map">${g}</svg>`};const ro=new ResizeObserver(draw);ro.observe(box)}
+
+function summaryText(){const s=caasScores();const sel=S.values.map(i=>VALS[i][0]);const ee=S.eeee.filter(e=>e.a&&e.r.every(Boolean)).map(e=>`${e.a}: ${EEQ[eeClass(e).q].n}${e.d?' – '+eeAdvice(e):''}`);const ik=ikScores();
+return `MY CAREER COMPASS\n\nTop 5 values: ${sel.join(', ')||'–'}\nCareer adaptability (1–5): ${Object.keys(s).map(k=>`${k} ${s[k].n?s[k].m.toFixed(1):'–'}`).join(' | ')}\nHolland interest code: ${riaCode()||'–'}\nEEEE:\n${ee.map(x=>'- '+x).join('\n')||'–'}\nIkigai (${S.ikdir||'direction not set'}): ${Object.keys(ik).map(k=>`${IK[k].n} ${ik[k].n?ik[k].p+'%':'–'}`).join(' | ')}\n`}
+function vSummary(){const s=caasScores();const code=riaCode();const sel=S.values.map(i=>VALS[i][0]);const ee=S.eeee.filter(e=>e.a&&e.r.every(Boolean));const ik=ikScores();
+const box=(t,b,tab)=>`<div class="res"><h3>${t}</h3>${b}<div class="acts"><button class="btn alt" data-go="${tab}">${done[tab]()?'Review':'Complete'}</button></div></div>`;
+return `<h2>My career compass</h2><p class="intro">Your results in one place. Copy them into the "My Values", "EEEE", "Skills Gap" and "Path Finder" pages of your Career Management Plan, and share them with your Learning Buddy.</p><div class="sum">
+${box('Core values',sel.length?sel.map((v,i)=>`<span class="pill">${i+1}. ${esc(v)}</span>`).join(''):'<p class="note">Not chosen yet.</p>','values')}
+${box('Career adaptability',Object.keys(s).map(k=>`<div class="row"><span>${k}</span><div class="bar"><i style="width:${s[k].m/5*100}%"></i></div><span class="v">${s[k].n?s[k].m.toFixed(1):'–'}</span></div>`).join(''),'adapt')}
+${box('Work interests',`<p class="big">${code||'···'}</p><p>${code.split('').map(k=>RIA[k].n).join(' · ')}</p>`,'interests')}
+${box('EEEE strengths',ee.length?ee.map(e=>`<p style="margin:4px 0"><b>${esc(e.a)}</b><br><span class="note">${EEQ[eeClass(e).q].n}</span></p>`).join(''):'<p class="note">No rated activity yet.</p>','eeee')}
+${box('Ikigai map',(S.ikdir?`<p style="margin:0 0 6px"><b>${esc(S.ikdir)}</b></p>`:'')+Object.keys(ik).map(k=>`<div class="row"><span>${({love:'Love',good:'Good at',need:'Needs',paid:'Paid for'})[k]}</span><div class="bar"><i style="width:${ik[k].p}%;background:${IK[k].c}"></i></div><span class="v">${ik[k].n?ik[k].p+'%':'–'}</span></div>`).join(''),'ikigai')}
+</div><div style="max-width:420px;margin-top:18px"><label for="pname"><b>Your name (optional, printed on the PDF)</b></label><input id="pname" value="${esc(S.pname||'')}" placeholder="e.g. Nour Hassan"></div><div class="acts"><button class="btn" id="pdf">Download PDF</button><button class="btn alt" id="copy">Copy my summary</button><button class="btn alt" id="reset">Start again</button></div><p class="msg" id="msg"></p><p class="note">The PDF is created on your device. Nothing is sent anywhere; results are kept only in this browser.</p>
+<div class="src">Self-assessments support reflection and discussion. They are not diagnostic or selection tools. Attribution for each instrument appears on its tab.</div>`}
+
+let DL=null;(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){DL=null}})();
+const clean=t=>String(t).replace(/[–—]/g,'-').replace(/·/g,'|').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/→/g,'->').replace(/[^\x00-\xff]/g,'');
+function ikVerdict(){const s=ikScores();const all=Object.values(s).every(x=>x.n===4);if(!all)return null;const strong=Object.keys(s).filter(k=>s[k].p>=70);const low=Object.keys(s).sort((a,b)=>s[a].p-s[b].p)[0];
+let stand=strong.length===4?'All four circles are strong for this direction: this looks like your sweet spot.':strong.length===3?IKZ[strong.join(',')][0]+'. '+IKZ[strong.join(',')][1]:strong.length?'Strong on '+strong.map(k=>IK[k].n.toLowerCase()).join(' and ')+'; the other circles need work.':'No circle is strong yet: explore before committing, starting with what you love.';
+return {stand,low:IK[low].n+' ('+s[low].p+'%). '+IK[low].dev}}
+async function makePdf(){const m=$('msg');
+if(!window.jspdf){m.textContent='The PDF tool did not load. Check your connection and try again.';return}
+const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,M=16,CW=W-2*M;let y=0;
+const NAVY=[0,47,73],BLUE=[4,104,177],YEL=[255,185,0],GREY=[91,107,122],LINE=[223,229,234];
+const need=h=>{if(y+h>282){doc.addPage();y=18}};
+const txt=(t,size=10,o={})=>{doc.setFont('helvetica',o.bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...(o.color||[11,34,54]));const lines=doc.splitTextToSize(clean(t),o.w||CW);need(lines.length*size*.42+1);doc.text(lines,o.x||M,y);y+=lines.length*size*.42+(o.after??2)};
+const head=t=>{need(16);y+=4;doc.setFillColor(...YEL);doc.rect(M,y-4.2,1.6,5.6,'F');txt(t,13,{bold:true,color:NAVY,x:M+4,after:3})};
+const bar=(label,val,max,shown,col=BLUE)=>{need(8);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(11,34,54);doc.text(clean(label),M,y+3.5);doc.setFillColor(...LINE);doc.roundedRect(M+46,y,CW-64,5,1.2,1.2,'F');if(val>0){doc.setFillColor(...col);doc.roundedRect(M+46,y,Math.max(2,(CW-64)*val/max),5,1.2,1.2,'F')}doc.setFont('helvetica','bold');doc.text(clean(shown),W-M,y+3.8,{align:'right'});y+=7.5};
+// header band
+doc.setFillColor(...NAVY);doc.rect(0,0,W,36,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('My Career Compass',M,17);
+doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(207,224,238);doc.text(clean((S.pname?S.pname+'  |  ':'')+'UNV Career Management Workshop  |  '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})),M,26);
+doc.setFillColor(...YEL);doc.rect(0,36,W,1.4,'F');y=48;
+// values
+head('1. Core values');const sel=S.values.map(i=>VALS[i]);
+if(sel.length){sel.forEach((v,i)=>txt((i+1)+'. '+v[0]+'  -  '+v[1]+'  ('+v[2]+')',10.5,{after:1.2}));const dims={};sel.forEach((v,r)=>{const d=SCH.find(x=>x[0]===v[2])[1];dims[d]=(dims[d]||0)+(5-r)});y+=1;txt('Your values lean toward: '+Object.keys(dims).sort((a,b)=>dims[b]-dims[a])[0]+'.',10,{bold:true,color:BLUE})}else txt('Not completed.',10,{color:GREY});
+// adaptability
+head('2. Career adaptability (1-5)');const cs=caasScores();for(const k in cs)bar(k,cs[k].m,5,cs[k].n?cs[k].m.toFixed(1):'-');y+=2;
+if(Object.values(cs).every(x=>x.n===6)){const o=Object.keys(cs).sort((a,b)=>cs[b].m-cs[a].m);txt('Strongest resource: '+o[0]+'.  To grow: '+o[3]+'. '+CAAS_TIP[o[3]],10)}
+// interests
+head('3. Work interests (Holland RIASEC)');const code=riaCode();const rs=riaScores();
+if(Object.keys(S.interests).length===48){txt('Your Holland code: '+code,12,{bold:true,color:BLUE});code.split('').forEach(k=>txt(RIA[k].n+': '+RIA[k].d+' Examples: '+RIA[k].e+'.',10,{after:1.2}));y+=1;'RIASEC'.split('').forEach(k=>bar(RIA[k].n,rs[k].sum-8,32,String(rs[k].sum)+'/40',code.includes(k)?BLUE:[160,170,180]))}else txt('Not completed.',10,{color:GREY});
+// eeee
+head('4. EEEE strengths: where you stand');const rows=S.eeee.filter(e=>e.a&&e.r.every(Boolean));
+if(rows.length){rows.forEach(e=>{const c=eeClass(e);txt(e.a+'  -  '+EEQ[c.q].n,10.5,{bold:true,after:.8});txt('Energy '+e.r[0]+' | Ease '+e.r[1]+' | Excellence '+e.r[2]+' | Enjoyment '+e.r[3]+'  (capability '+c.cap+'/10, motivation '+c.mot+'/10)'+(e.s?'. Skills: '+e.s:''),9.5,{color:GREY,after:.8});if(e.d)txt(['','Target job: required. ','Target job: useful. ','Target job: not needed. '][e.d]+eeAdvice(e),10,{after:2.2})})}else txt('Not completed.',10,{color:GREY});
+// ikigai
+head('5. Ikigai map');if(S.ikdir)txt('Career direction: '+S.ikdir,10.5,{bold:true});const ik=ikScores();const ikc={love:[224,69,123],good:[242,169,0],need:[46,158,91],paid:[4,104,177]};
+for(const k in ik)bar(IK[k].n,ik[k].p,100,ik[k].n?ik[k].p+'%':'-',ikc[k]);y+=2;const iv=ikVerdict();if(iv){txt('Where you stand: '+iv.stand,10);txt('Develop first: '+iv.low,10,{bold:true,color:BLUE})}
+// next steps
+head('My next steps');['Copy these results into your Career Management Plan.','Turn your "develop next" items into 1-2 SMART learning objectives.','Share this PDF with your Learning Buddy and agree a 30-day check-in.'].forEach(t=>txt('[  ]  '+t,10,{after:1.5}));
+y+=3;txt('Sources: CAAS-International (Savickas & Porfeli, 2012, J. Vocational Behavior 80:661-673); O*NET Interest Profiler items (U.S. DOL/ETA), Holland (1997); Schwartz (2012) basic values; Realise2 (Linley, Willars & Biswas-Diener, 2010); Ikigai: Kumano (2018), Schippers & Ziegler (2019). Self-assessments support reflection, not selection.',8,{color:GREY});
+const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(...GREY);doc.text('Career Compass Toolkit  |  page '+i+' of '+n,W-M,292,{align:'right'})}
+const fname='My_Career_Compass'+(S.pname?'_'+S.pname.trim().replace(/[^A-Za-z0-9]+/g,'_'):'')+'.pdf';const blob=doc.output('blob');
+if(!DL){try{DL=await window.claude?.use?.('downloads')}catch(e){DL=null}}
+if(!DL){try{const f=new File([blob],fname,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'My Career Compass'});m.textContent='PDF ready: choose Save to Files, Mail or WhatsApp.'}catch(e){m.textContent=e&&e.name==='AbortError'?'Cancelled.':'Could not share. Try again.'}return}doc.save(fname);m.textContent='Saved: '+fname}catch(e){m.textContent='The PDF could not be saved here. Use "Copy my summary" instead.'}return}
+m.textContent='Preparing your PDF...';
+try{await DL.save({filename:fname,data:blob});m.textContent='Saved: '+fname}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':e&&e.code==='rate_limited'?'Another download is waiting. Try again in a moment.':e&&e.code==='host_unavailable'?'This app cannot save files. Open the toolkit in a browser to download your PDF.':'The PDF could not be saved here. Use "Copy my summary" instead.'}}
+const VIEWS={adapt:[vAdapt,rAdapt],interests:[vInterests,rInterests],values:[vValues,rValues],eeee:[vEeee,rEeee],ikigai:[vIkigai,rIkigai],summary:[vSummary,null]};
+function render(){tabs();const [v,r]=VIEWS[S.tab];$('main').innerHTML=v();if(r)r()}
+function refresh(){tabs();const [,r]=VIEWS[S.tab];if(r)r();const p=document.querySelector('.prog i');if(p){p.style.width=(S.tab==='adapt'?Object.keys(S.adapt).length/24:S.tab==='ikigai'?Object.keys(S.ikigai).length/16:Object.keys(S.interests).length/48)*100+'%'}}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+if(t.dataset.t){S.tab=t.dataset.t;save();render();window.scrollTo(0,0);return}
+if(t.dataset.go){S.tab=t.dataset.go;save();render();window.scrollTo(0,0);return}
+if(t.dataset.k){const [tool,key,j]=t.dataset.k.split(':');const v=+t.dataset.v;if(tool==='eeee'){S.eeee[+key].r[+j]=v}else if(tool==='eeed'){S.eeee[+key].d=v}else S[tool][key]=v;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));save();refresh();return}
+if(t.dataset.val!==undefined){const i=+t.dataset.val;const k=S.values.indexOf(i);if(k>-1)S.values.splice(k,1);else if(S.values.length<5)S.values.push(i);save();render();return}
+if(t.id==='addE'){S.eeee.push({a:'',r:[0,0,0,0],s:''});save();render();return}
+if(t.id==='pdf'){makePdf();return}
+if(t.id==='copy'){const m=$('msg');navigator.clipboard.writeText(summaryText()).then(()=>m.textContent='Copied. Paste it into your notes or Career Management Plan.',()=>m.textContent='Copy is blocked here. Take a screenshot instead.');return}
+if(t.id==='reset'){if(t.dataset.sure){S.adapt={};S.interests={};S.values=[];S.ikigai={};S.ikdir='';S.iklist={};S.eeee=[0,1,2].map(()=>({a:'',r:[0,0,0,0],s:'',d:0}));S.tab='values';save();render()}else{t.dataset.sure=1;t.textContent='Tap again to clear all answers'}}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.ea!==undefined){S.eeee[+t.dataset.ea].a=t.value}else if(t.dataset.es!==undefined){S.eeee[+t.dataset.es].s=t.value}else if(t.id==='ikdir'){S.ikdir=t.value;save();return}else if(t.id==='pname'){S.pname=t.value;save();return}else if(t.dataset.ikl){S.iklist[t.dataset.ikl]=t.value;save();return}else return;save();tabs();rEeee()});
+const hashTab=()=>{const h=location.hash.slice(1);if(VIEWS[h]){S.tab=h;render()}};window.addEventListener('hashchange',hashTab);
+render();hashTab();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script><script>(function(){try{var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(!ios||sa||localStorage.getItem('cc_tip'))return;var d=document.createElement('div');d.setAttribute('role','note');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99;background:#002F49;color:#fff;border-left:5px solid #FFB900;border-radius:10px;padding:12px 44px 12px 14px;font:15px/1.4 Lato,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)';d.innerHTML='<b>Keep it on your phone:</b> tap the Share button, then <b>Add to Home Screen</b>. Your answers are saved as you go.<button aria-label="Close" style="position:absolute;top:6px;right:6px;background:none;border:0;color:#fff;font-size:22px;width:36px;height:36px">&times;</button>';d.querySelector('button').onclick=function(){d.remove();try{localStorage.setItem('cc_tip','1')}catch(e){}};document.body.appendChild(d)}catch(e){}})();</script></body></html>
